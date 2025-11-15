@@ -1,0 +1,13 @@
+{
+  "name": "simple-html-nodejs-crud",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "run-actions": "node perform_actions.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "fs-extra": "^11.1.1"
+  }
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Users List</title></head>
+<body>
+<h1>Users</h1>
+<a href="add.html">Add User</a>
+<hr>
+<div id="users"></div>
+<script>
+fetch("/api/users").then(r=>r.json()).then(data=>{
+  let html="";
+  data.forEach(user=>{
+    html += `<p><b>${user.name}</b> (${user.email})
+      <a href="edit.html?id=${user.id}">Edit</a> |
+      <a href="/api/users/delete/${user.id}">Delete</a></p>`;
+  });
+  document.getElementById("users").innerHTML = html;
+});
+</script>
+</body>
+</html>

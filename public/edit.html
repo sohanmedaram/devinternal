@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>Edit User</title></head>
+<body>
+<h1>Edit User</h1>
+<form id="editForm" method="post" action="/api/users/update">
+  <input type="hidden" name="id" id="id">
+  <input type="text" name="name" id="name" required><br><br>
+  <input type="email" name="email" id="email" required><br><br>
+  <button type="submit">Update</button>
+</form>
+<script>
+const url = new URLSearchParams(window.location.search);
+const id = url.get("id");
+fetch("/api/users").then(r=>r.json()).then(users=>{
+  const user = users.find(u=>u.id==id);
+  document.getElementById("id").value = user.id;
+  document.getElementById("name").value = user.name;
+  document.getElementById("email").value = user.email;
+});
+</script>
+<br><a href="/">Back</a>
+</body>
+</html>
